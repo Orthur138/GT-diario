@@ -1046,6 +1046,7 @@ body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;mi
   var isAdmin=false, isAdminAccount=false;
   var carteiraHabilitada=true;
   var contasRegistradas={};
+  var adminsData={};
   var vitorias={};
   var lucroTab='normal', lucroFiltroAdm='todos';
   var CONTA_NOME='dbrawl_conta_nome', CONTA_TEL='dbrawl_conta_tel', CONTA_NICK='dbrawl_conta_nick';
@@ -1116,6 +1117,7 @@ body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;mi
   var refParticipantes=db.ref('participantes');
   var refParticipacoes=db.ref('participações');
   var refLucro=db.ref('lucro');
+  var refAdm=db.ref('adm');
 
   /* UTILS */
   var toastTimer;
@@ -1166,7 +1168,9 @@ body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;mi
   /* VERIFICAR SE É ADM */
   function verificarAdm(tel, cb){
     if(!tel){cb(false);return;}
-    refContas.child(dig(tel)).once('value',function(snap){
+    var telD=dig(tel);
+    if(adminsData[telD]){cb(true);return;}
+    refContas.child(telD).once('value',function(snap){
       if(snap.exists()&&snap.val().cargo==='adm-salas'){cb(true);}
       else{cb(false);}
     });
@@ -1974,6 +1978,21 @@ body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;mi
     if(isAdmin){renderAdminVit();renderSelectJogadores();}
     if(salaSelecionadaId)renderSalaDetalhe();
   });
+  function checarEAplicarAdmin(){
+    var tel=getTel();
+    if(!tel)return;
+    var telD=dig(tel);
+    var ehAdm=!!(adminsData[telD]||(contasRegistradas[telD]&&contasRegistradas[telD].cargo==='adm-salas'));
+    aplicarVisibilidadeAdmin(!!(ehAdm&&temConta()));
+    if(!ehAdm&&isAdmin){
+      isAdmin=false;
+      document.getElementById('adminLayout').style.display='none';
+    }
+  }
+  refAdm.on('value',function(snap){
+    adminsData=snap.val()||{};
+    checarEAplicarAdmin();
+  });
   refContas.on('value',function(snap){
     contasRegistradas=snap.val()||{};
     delete contasRegistradas['_config'];
@@ -1981,14 +2000,7 @@ body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;mi
     if(tel&&contasRegistradas[tel]&&contasRegistradas[tel].nick){
       salvarNick(contasRegistradas[tel].nick);
     }
-    if(tel){
-      var ehAdm=contasRegistradas[dig(tel)]&&contasRegistradas[dig(tel)].cargo==='adm-salas';
-      aplicarVisibilidadeAdmin(!!(ehAdm&&temConta()));
-      if(!ehAdm&&isAdmin){
-        isAdmin=false;
-        document.getElementById('adminLayout').style.display='none';
-      }
-    }
+    checarEAplicarAdmin();
     if(isAdmin)renderAdminContas();
     if(salaSelecionadaId)renderSalaDetalhe();
     renderRanking();
