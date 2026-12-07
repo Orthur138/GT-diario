@@ -208,6 +208,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
 .btn-row .btn{width:auto;margin-top:0;flex:1 1 140px;}
 
+.acc-badge.adm{background:#2a1f00;color:var(--gold);border-color:#7a5a00;margin-left:6px;}
+.adm-area{border-top:1px solid var(--line2);margin-top:6px;padding-top:6px;}
+.adm-area .btn{width:100%;}
 /* aviso */
 .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);z-index:100;max-width:calc(100% - 32px);padding:14px 20px;
   background:#1a2744;border:1px solid var(--red-l);color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
@@ -407,10 +410,19 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
       </div>
 
       <div class="card login-box" id="accountBox" hidden>
-        <span class="acc-badge">Conta registrada</span>
+        <span class="acc-badge">Conta registrada</span><span class="acc-badge adm" id="admBadge" hidden>Administrador</span>
         <div class="acc-name" id="accName"></div>
         <div class="acc-row"><span>Celular</span><b id="accTel"></b></div>
         <div class="acc-row" id="accLucroRow" hidden><span>Lucro</span><b id="accLucro"></b></div>
+        <div class="adm-area" id="admArea">
+          <form id="admForm" novalidate autocomplete="off">
+            <label for="admPass">Senha de administrador</label>
+            <input id="admPass" type="password" autocomplete="off" placeholder="Digite a senha de ADM">
+            <input id="admPass2" type="password" autocomplete="off" placeholder="Confirmar nova senha" style="margin-top:10px" hidden>
+            <button class="btn btn-ghost" type="submit" id="admBtn">Virar administrador</button>
+            <div class="msg" id="admMsg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
         <div class="btn-row">
           <a class="btn btn-primary" href="#salas">Ver salas</a>
           <button class="btn btn-ghost" type="button" id="btnSair">Sair</button>
@@ -493,6 +505,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   /* ===== conta / login ===== */
   function soDigitos(s){return String(s||'').replace(/\D/g,'');}
   function norm(s){return String(s||'').trim().toLowerCase();}
+  var curTel=null,admFalhas=0,admBloqueio=0;
   function msg(t,tipo){var m=$('fMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'');}
 
   function mostrarConta(tel,conta){
@@ -508,10 +521,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
       $('accLucroRow').hidden=false;
     }else{$('accLucroRow').hidden=true;}
     $('loginBox').hidden=true;$('accountBox').hidden=false;
+    curTel=tel;admUI(!!(conta&&conta.adm===true));
     $('navEntrar').textContent='Minha conta';
   }
   function mostrarLogin(){
-    $('accountBox').hidden=true;$('loginBox').hidden=false;
+    $('accountBox').hidden=true;$('loginBox').hidden=false;curTel=null;
     $('navEntrar').textContent='Entrar';
     $('fMsg').textContent='';
   }
@@ -538,6 +552,68 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   });
   $('btnSair').addEventListener('click',function(){
     store('gt_tel',null);$('fTel').value='';mostrarLogin();
+  });
+
+
+  /* ===== administrador: senha NUNCA fica no código; só o hash (PBKDF2) fica no Firebase ===== */
+  function patch(path,data){
+    return fetch(DB+'/'+encodeURI(path)+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
+      if(!r.ok)throw new Error('http '+r.status);return r.json();
+    });
+  }
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+  function unhex(s){var a=new Uint8Array(s.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(s.substr(i*2,2),16);return a;}
+  function derivar(pass,saltHex,iter){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(saltHex),iterations:iter,hash:'SHA-256'},k,256);
+    }).then(hex);
+  }
+  function admMsg(t,tipo){var m=$('admMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'');}
+  function admUI(ehAdm){
+    $('admBadge').hidden=!ehAdm;
+    $('admArea').hidden=ehAdm;
+    $('admPass').value='';$('admPass2').value='';$('admPass2').hidden=true;
+    $('admBtn').textContent='Virar administrador';admMsg('');
+  }
+  function virouAdm(){
+    return patch('Contas/'+curTel,{adm:true}).then(function(){
+      admUI(true);
+    }).catch(function(){
+      admMsg('Senha correta, mas não consegui salvar no banco. Tente de novo.','err');
+    });
+  }
+  $('admForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!curTel){admMsg('Entre na sua conta primeiro.','err');return;}
+    if(!(window.crypto&&crypto.subtle)){admMsg('Este navegador/endereço não suporta a verificação segura. Abra o site por https.','err');return;}
+    if(Date.now()<admBloqueio){admMsg('Muitas tentativas. Aguarde um minuto.','err');return;}
+    var pass=$('admPass').value;
+    if(!pass){admMsg('Digite a senha.','err');return;}
+    var btn=$('admBtn');btn.disabled=true;admMsg('Verificando…');
+    get('Contas/_config/adminHash').then(function(cfg){
+      if(!cfg||!cfg.hash||!cfg.salt){
+        /* ainda não existe senha de ADM: o primeiro a definir fica com ela */
+        if($('admPass2').hidden){
+          $('admPass2').hidden=false;btn.textContent='Definir senha e virar ADM';
+          admMsg('Ainda não há senha de ADM. Escolha uma (mín. 8 caracteres) e confirme.');return;
+        }
+        if(pass.length<8){admMsg('Use pelo menos 8 caracteres.','err');return;}
+        if(pass!==$('admPass2').value){admMsg('As senhas não são iguais.','err');return;}
+        var salt=hex(crypto.getRandomValues(new Uint8Array(16))),iter=150000;
+        return derivar(pass,salt,iter).then(function(hh){
+          return put('Contas/_config/adminHash',{salt:salt,iter:iter,hash:hh});
+        }).then(virouAdm);
+      }
+      return derivar(pass,cfg.salt,Number(cfg.iter)||150000).then(function(hh){
+        if(hh===cfg.hash){admFalhas=0;return virouAdm();}
+        admFalhas++;
+        if(admFalhas>=5){admBloqueio=Date.now()+60000;admFalhas=0;}
+        admMsg('Senha incorreta.','err');
+      });
+    }).catch(function(){
+      admMsg('Não foi possível verificar agora. Tente de novo.','err');
+    }).then(function(){btn.disabled=false;$('admPass').value='';});
   });
 
   /* sessão salva: confere de novo na base (nada é mostrado sem confirmar) */
