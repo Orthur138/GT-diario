@@ -235,7 +235,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
       <a href="#regras">Regras</a>
     </div>
     <div class="nav-right">
-      <a class="btn btn-primary btn-sm" href="#entrar" id="navEntrar">Entrar</a>
+      <a class="btn btn-primary btn-sm" href="app.html" id="navEntrar">Entrar</a>
       <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
@@ -249,7 +249,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
       <h1>Jogue. Suba no ranking.<em>Ganhe entrada grátis.</em></h1>
       <p class="lead">O GT Diário Brawl abre salas todos os dias para a comunidade. Você entra, joga, ganha por vitória e por kill — e quanto mais joga, mais perto fica da próxima entrada grátis.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#entrar">Entrar na plataforma</a>
+        <a class="btn btn-primary" href="app.html">Entrar na plataforma</a>
       </div>
       <p class="cta-help"><b>É na plataforma que tudo acontece:</b> você cria sua conta, escolhe a sala, paga via PIX e envia o seu resultado depois da partida.</p>
       <div class="stats">
@@ -384,52 +384,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     <h2 class="rv">Bora <em>jogar</em>?</h2>
     <p class="lead rv" style="margin:0 auto;">Crie sua conta na plataforma, escolha uma sala e garanta a sua vaga.</p>
     <div class="cta rv">
-      <a class="btn btn-primary" href="#entrar">Entrar na plataforma</a>
+      <a class="btn btn-primary" href="app.html">Entrar na plataforma</a>
     </div>
   </div>
 </div>
 
-</main>
-
-<main id="loginView" hidden>
-  <section class="login-sec">
-    <div class="wrap">
-      <div class="eyebrow">Área do jogador</div>
-      <h2>Entrar na <em>plataforma</em></h2>
-      <p class="lead">Use seu nome e celular. Se ainda não tem conta, ela é criada na hora.</p>
-
-      <div class="card login-box" id="loginBox">
-        <form id="loginForm" autocomplete="on" novalidate>
-          <label for="fNome">Nome (ou nick)</label>
-          <input id="fNome" name="nome" type="text" maxlength="40" autocomplete="name" placeholder="Seu nome">
-          <label for="fTel">Celular (com DDD)</label>
-          <input id="fTel" name="tel" type="tel" inputmode="numeric" maxlength="20" autocomplete="tel" placeholder="71999999999">
-          <button class="btn btn-primary" type="submit" id="fBtn">Entrar</button>
-          <div class="msg" id="fMsg" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-
-      <div class="card login-box" id="accountBox" hidden>
-        <span class="acc-badge">Conta registrada</span><span class="acc-badge adm" id="admBadge" hidden>Administrador</span>
-        <div class="acc-name" id="accName"></div>
-        <div class="acc-row"><span>Celular</span><b id="accTel"></b></div>
-        <div class="acc-row" id="accLucroRow" hidden><span>Lucro</span><b id="accLucro"></b></div>
-        <div class="adm-area" id="admArea">
-          <form id="admForm" novalidate autocomplete="off">
-            <label for="admPass">Senha de administrador</label>
-            <input id="admPass" type="password" autocomplete="off" placeholder="Digite a senha de ADM">
-            <input id="admPass2" type="password" autocomplete="off" placeholder="Confirmar nova senha" style="margin-top:10px" hidden>
-            <button class="btn btn-ghost" type="submit" id="admBtn">Virar administrador</button>
-            <div class="msg" id="admMsg" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#salas">Ver salas</a>
-          <button class="btn btn-ghost" type="button" id="btnSair">Sair</button>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -481,149 +440,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>760)menu(false);});
 
-  /* ===== troca de tela (início <-> login) sem recarregar a página ===== */
-  var home=$('homeView'),loginV=$('loginView'),noLogin=true;
-  function route(){
-    var h=location.hash;
-    if(h==='#entrar'){
-      home.hidden=true;loginV.hidden=false;noLogin=false;
-      window.scrollTo(0,0);
-      if(!$('loginBox').hidden){try{$('fNome').focus({preventScroll:true});}catch(e){}}
-    }else{
-      var veioDoLogin=!noLogin;
-      loginV.hidden=true;home.hidden=false;noLogin=true;
-      if(veioDoLogin){
-        setTimeout(function(){
-          var el=null;try{el=h&&h.length>1?document.querySelector(h):null;}catch(e){}
-          if(el)el.scrollIntoView();else window.scrollTo(0,0);
-        },0);
-      }
-    }
-  }
-  window.addEventListener('hashchange',route);
-
-  /* ===== conta / login ===== */
-  function soDigitos(s){return String(s||'').replace(/\D/g,'');}
-  function norm(s){return String(s||'').trim().toLowerCase();}
-  var curTel=null,admFalhas=0,admBloqueio=0;
-  function msg(t,tipo){var m=$('fMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'');}
-
-  function mostrarConta(tel,conta){
-    var nome=(conta&&(conta.nick||conta.nome))||'Jogador';
-    $('accName').textContent=nome;
-    $('accTel').textContent='****'+tel.slice(-4);
-    /* Lucro: só aparece se existir no cadastro da conta; nunca é calculado nem inventado */
-    var l=conta?conta.lucro:undefined;
-    if(l!==undefined&&l!==null&&l!==''&&!isNaN(Number(l))){
-      var n=Number(l);
-      $('accLucro').textContent=brl(n);
-      $('accLucro').className=n>0?'pos':n<0?'neg':'';
-      $('accLucroRow').hidden=false;
-    }else{$('accLucroRow').hidden=true;}
-    $('loginBox').hidden=true;$('accountBox').hidden=false;
-    curTel=tel;admUI(!!(conta&&conta.adm===true));
-    $('navEntrar').textContent='Minha conta';
-  }
-  function mostrarLogin(){
-    $('accountBox').hidden=true;$('loginBox').hidden=false;curTel=null;
-    $('navEntrar').textContent='Entrar';
-    $('fMsg').textContent='';
-  }
-
-  $('loginForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var nome=$('fNome').value.trim(),tel=soDigitos($('fTel').value);
-    if(!nome){msg('Digite seu nome.','err');return;}
-    if(tel.length<10){msg('Digite o celular com DDD.','err');return;}
-    var btn=$('fBtn');btn.disabled=true;msg('Verificando…');
-    get('Contas/'+tel).then(function(conta){
-      if(conta&&typeof conta==='object'){
-        var cad=[norm(conta.nome),norm(conta.nick)];
-        if(cad.indexOf(norm(nome))<0){msg('O nome não confere com o cadastro deste celular.','err');return;}
-        store('gt_tel',tel);mostrarConta(tel,conta);return;
-      }
-      var nova={nome:nome,criadoEm:Date.now()};
-      return put('Contas/'+tel,nova).then(function(){
-        store('gt_tel',tel);mostrarConta(tel,nova);
-      });
-    }).catch(function(){
-      msg('Não foi possível entrar agora. Verifique a internet e tente de novo.','err');
-    }).then(function(){btn.disabled=false;});
-  });
-  $('btnSair').addEventListener('click',function(){
-    store('gt_tel',null);$('fTel').value='';mostrarLogin();
-  });
-
-
-  /* ===== administrador: senha NUNCA fica no código; só o hash (PBKDF2) fica no Firebase ===== */
-  function patch(path,data){
-    return fetch(DB+'/'+encodeURI(path)+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){
-      if(!r.ok)throw new Error('http '+r.status);return r.json();
-    });
-  }
-  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
-  function unhex(s){var a=new Uint8Array(s.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(s.substr(i*2,2),16);return a;}
-  function derivar(pass,saltHex,iter){
-    var enc=new TextEncoder();
-    return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']).then(function(k){
-      return crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(saltHex),iterations:iter,hash:'SHA-256'},k,256);
-    }).then(hex);
-  }
-  function admMsg(t,tipo){var m=$('admMsg');m.textContent=t||'';m.className='msg'+(tipo?' '+tipo:'');}
-  function admUI(ehAdm){
-    $('admBadge').hidden=!ehAdm;
-    $('admArea').hidden=ehAdm;
-    $('admPass').value='';$('admPass2').value='';$('admPass2').hidden=true;
-    $('admBtn').textContent='Virar administrador';admMsg('');
-  }
-  function virouAdm(){
-    return patch('Contas/'+curTel,{adm:true}).then(function(){
-      admUI(true);
-    }).catch(function(){
-      admMsg('Senha correta, mas não consegui salvar no banco. Tente de novo.','err');
-    });
-  }
-  $('admForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!curTel){admMsg('Entre na sua conta primeiro.','err');return;}
-    if(!(window.crypto&&crypto.subtle)){admMsg('Este navegador/endereço não suporta a verificação segura. Abra o site por https.','err');return;}
-    if(Date.now()<admBloqueio){admMsg('Muitas tentativas. Aguarde um minuto.','err');return;}
-    var pass=$('admPass').value;
-    if(!pass){admMsg('Digite a senha.','err');return;}
-    var btn=$('admBtn');btn.disabled=true;admMsg('Verificando…');
-    get('Contas/_config/adminHash').then(function(cfg){
-      if(!cfg||!cfg.hash||!cfg.salt){
-        /* ainda não existe senha de ADM: o primeiro a definir fica com ela */
-        if($('admPass2').hidden){
-          $('admPass2').hidden=false;btn.textContent='Definir senha e virar ADM';
-          admMsg('Ainda não há senha de ADM. Escolha uma (mín. 8 caracteres) e confirme.');return;
-        }
-        if(pass.length<8){admMsg('Use pelo menos 8 caracteres.','err');return;}
-        if(pass!==$('admPass2').value){admMsg('As senhas não são iguais.','err');return;}
-        var salt=hex(crypto.getRandomValues(new Uint8Array(16))),iter=150000;
-        return derivar(pass,salt,iter).then(function(hh){
-          return put('Contas/_config/adminHash',{salt:salt,iter:iter,hash:hh});
-        }).then(virouAdm);
-      }
-      return derivar(pass,cfg.salt,Number(cfg.iter)||150000).then(function(hh){
-        if(hh===cfg.hash){admFalhas=0;return virouAdm();}
-        admFalhas++;
-        if(admFalhas>=5){admBloqueio=Date.now()+60000;admFalhas=0;}
-        admMsg('Senha incorreta.','err');
-      });
-    }).catch(function(){
-      admMsg('Não foi possível verificar agora. Tente de novo.','err');
-    }).then(function(){btn.disabled=false;$('admPass').value='';});
-  });
-
-  /* sessão salva: confere de novo na base (nada é mostrado sem confirmar) */
-  var salvo=soDigitos(load('gt_tel'));
-  if(salvo){
-    get('Contas/'+salvo).then(function(c){
-      if(c&&typeof c==='object')mostrarConta(salvo,c);else store('gt_tel',null);
-    }).catch(function(){});
-  }
-
   /* ===== salas abertas ===== */
   get('Salas').then(function(salas){
     salas=salas||{};
@@ -635,7 +451,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     }
     $('rooms').innerHTML=abertas.map(function(k){
       var s=salas[k];
-      return '<a class="card room rv in" href="#entrar" id="room_'+esc(k)+'">'+
+      return '<a class="card room rv in" href="app.html" id="room_'+esc(k)+'">'+
         '<span class="badge">Aberta</span>'+
         '<h4>'+esc(s.nome||'Sala')+'</h4>'+
         '<div class="row"><span>👥 <span class="cnt">…</span>'+(s.vagas?(' / '+esc(s.vagas)):'')+'</span><span class="price">'+brl(s.valor||0)+'</span></div>'+
@@ -725,7 +541,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     [].forEach.call(els,function(el){io.observe(el);});
   } else {[].forEach.call(els,function(el){el.classList.add('in');});}
 
-  route();
 })();
 </script>
 </body>
