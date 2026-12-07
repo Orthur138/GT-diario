@@ -1,407 +1,413 @@
-<!-- ===== GT DIARIO - PAINEL NOVO (colar inteiro antes de </body>) ===== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GT Diário Brawl — Painel Administrativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-#gtp{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;padding:20px 14px 40px;
-  background:radial-gradient(900px 500px at 15% -5%,#0d2b5e 0%,transparent 60%),
-             radial-gradient(700px 400px at 100% 0%,#3a0b18 0%,transparent 55%),#05070f;
-  color:#e8eefc;font-family:Inter,Rajdhani,system-ui,sans-serif}
-#gtp.on{display:block}
-#gtp *{box-sizing:border-box}
-#gtp .wrap{max-width:1180px;margin:0 auto}
-#gtp .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-#gtp .logo{font-weight:900;letter-spacing:1.5px;font-size:22px;text-transform:uppercase;
-  background:linear-gradient(90deg,#2f8bff,#e0245e);-webkit-background-clip:text;background-clip:text;color:transparent}
-#gtp .sp{flex:1}
-#gtp .x{background:#111a2e;border:1px solid #22345a;color:#e8eefc;border-radius:12px;
-  padding:9px 14px;cursor:pointer;font-weight:700}
-#gtp .x:hover{border-color:#2f8bff;box-shadow:0 0 12px rgba(47,139,255,.35)}
-#gtp .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #16233d;padding-bottom:12px}
-#gtp .tab{background:#0b1324;border:1px solid #1b2b49;color:#9fb2d0;border-radius:999px;
-  padding:9px 16px;cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-#gtp .tab.sel{color:#fff;background:linear-gradient(90deg,#1d5fd0,#c81e4a);border-color:transparent;
-  box-shadow:0 0 16px rgba(47,139,255,.35)}
-#gtp .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-#gtp .card{background:linear-gradient(180deg,#0b1426,#080e1a);border:1px solid #1b2b49;border-radius:18px;padding:16px}
-#gtp .card.n{border-color:#2f8bff;box-shadow:0 0 18px rgba(47,139,255,.22)}
-#gtp h3{margin:0 0 12px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#7fa6de}
-#gtp label{display:block;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:#8ea6c8;margin:10px 0 5px;font-weight:700}
-#gtp input,#gtp select,#gtp textarea{width:100%;background:#060b15;border:1px solid #22345a;
-  color:#e8eefc;border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit}
-#gtp input:focus,#gtp select:focus,#gtp textarea:focus{outline:none;border-color:#2f8bff;box-shadow:0 0 0 2px rgba(47,139,255,.18)}
-#gtp textarea{min-height:64px;resize:vertical}
-#gtp .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #22345a;
-  background:#111a2e;color:#dbe6f7;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;
-  letter-spacing:.5px;cursor:pointer;text-transform:uppercase}
-#gtp .btn:hover{border-color:#2f8bff;color:#fff}
-#gtp .btn.pri{background:linear-gradient(90deg,#1d5fd0,#c81e4a);border-color:transparent;color:#fff}
-#gtp .btn.dan{color:#ff8fa5;border-color:#5c1d2e}
-#gtp .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#gtp .grow{flex:1}
-#gtp .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
-  padding:4px 9px;border-radius:999px;border:1px solid #22345a;color:#9fb2d0}
-#gtp .tag.ok{color:#77ffc0;border-color:#1d6b4a;background:rgba(29,107,74,.18)}
-#gtp .tag.no{color:#ff9db0;border-color:#6b1d33;background:rgba(107,29,51,.2)}
-#gtp .tag.pt{color:#8fc4ff;border-color:#2f8bff;background:rgba(47,139,255,.12)}
-#gtp .num{font-size:26px;font-weight:900;letter-spacing:.5px;margin:4px 0}
-#gtp .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8ea6c8;font-weight:800}
-#gtp .muted{color:#7f93b3;font-size:12px}
-#gtp .pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-#gtp .pill{background:#0b1324;border:1px solid #1b2b49;color:#9fb2d0;border-radius:999px;
-  padding:7px 13px;font-size:11px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.6px}
-#gtp .pill.sel{background:linear-gradient(90deg,#1d5fd0,#c81e4a);color:#fff;border-color:transparent}
-#gtp .table{width:100%;border-collapse:collapse;font-size:13px}
-#gtp .table th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8ea6c8;
-  border-bottom:1px solid #1b2b49;padding:8px 6px}
-#gtp .table td{padding:9px 6px;border-bottom:1px solid #101b30}
-#gtp .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0f1b31;
-  border:1px solid #2f8bff;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:100000;
-  box-shadow:0 0 20px rgba(47,139,255,.35)}
-@media(max-width:520px){#gtp{padding:14px 10px 40px}#gtp .num{font-size:22px}}
+  /* ========== ESTILOS GERAIS ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: #0a0a0f;
+    color: #fff;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .logo { font-family: 'Orbitron', sans-serif; }
+  
+  /* Navegação */
+  nav {
+    background: #12121a; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #2a2a40;
+  }
+  .logo { font-size: 20px; font-weight: 900; background: linear-gradient(90deg, #00d4ff, #a855f7); -webkit-background-clip: text; color: transparent; }
+  .btn-nav { background: #1a1a2e; color: #fff; border: 1px solid #2a2a40; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Rajdhani'; font-weight: 700; transition: 0.3s; }
+  .btn-nav:hover { border-color: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
+  
+  /* Views */
+  main { display: none; padding: 40px 20px; max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 150px); }
+  main.active { display: block; }
+  .center-box { max-width: 400px; margin: 50px auto; background: #1a1a2e; padding: 30px; border-radius: 12px; border: 1px solid #2a2a40; }
+  .center-box input { width: 100%; padding: 12px; margin-bottom: 15px; background: #0a0a0f; border: 1px solid #2a2a40; color: #fff; border-radius: 8px; font-family: 'Rajdhani'; font-size: 16px; }
+  .btn-primary { width: 100%; background: linear-gradient(90deg, #00d4ff, #a855f7); color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: 900; cursor: pointer; font-family: 'Rajdhani'; font-size: 16px; }
+  
+  /* Painel Admin (Estilos do gtp) */
+  #gtp { position: fixed; inset: 0; z-index: 99999; display: none; overflow-y: auto; padding: 20px 14px 40px; background: radial-gradient(900px 500px at 15% -5%, #0d2b5e 0%, transparent 60%), radial-gradient(700px 400px at 100% 0%, #3a0b18 0%, transparent 55%), #05070f; color: #e8eefc; font-family: 'Rajdhani', sans-serif; }
+  #gtp.on { display: block; }
+  #gtp * { box-sizing: border-box; }
+  #gtp .wrap { max-width: 1180px; margin: 0 auto; }
+  #gtp .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  #gtp .logo { font-weight: 900; letter-spacing: 1.5px; font-size: 22px; text-transform: uppercase; background: linear-gradient(90deg, #2f8bff, #e0245e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #gtp .sp { flex: 1; }
+  #gtp .x { background: #111a2e; border: 1px solid #22345a; color: #e8eefc; border-radius: 12px; padding: 9px 14px; cursor: pointer; font-weight: 700; }
+  #gtp .x:hover { border-color: #2f8bff; box-shadow: 0 0 12px rgba(47, 139, 255, .35); }
+  #gtp .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid #16233d; padding-bottom: 12px; }
+  #gtp .tab { background: #0b1324; border: 1px solid #1b2b49; color: #9fb2d0; border-radius: 999px; padding: 9px 16px; cursor: pointer; font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; font-family: 'Rajdhani'; }
+  #gtp .tab.sel { color: #fff; background: linear-gradient(90deg, #1d5fd0, #c81e4a); border-color: transparent; box-shadow: 0 0 16px rgba(47, 139, 255, .35); }
+  #gtp .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  #gtp .card { background: linear-gradient(180deg, #0b1426, #080e1a); border: 1px solid #1b2b49; border-radius: 18px; padding: 16px; }
+  #gtp .card.n { border-color: #2f8bff; box-shadow: 0 0 18px rgba(47, 139, 255, .22); }
+  #gtp h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: #7fa6de; font-family: 'Orbitron', sans-serif; }
+  #gtp label { display: block; font-size: 11px; letter-spacing: .9px; text-transform: uppercase; color: #8ea6c8; margin: 10px 0 5px; font-weight: 700; }
+  #gtp input, #gtp select, #gtp textarea { width: 100%; background: #060b15; border: 1px solid #22345a; color: #e8eefc; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+  #gtp input:focus, #gtp select:focus, #gtp textarea:focus { outline: none; border-color: #2f8bff; box-shadow: 0 0 0 2px rgba(47, 139, 255, .18); }
+  #gtp textarea { min-height: 64px; resize: vertical; }
+  #gtp .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #22345a; background: #111a2e; color: #dbe6f7; border-radius: 10px; padding: 9px 13px; font-size: 12px; font-weight: 800; letter-spacing: .5px; cursor: pointer; text-transform: uppercase; font-family: 'Rajdhani'; }
+  #gtp .btn:hover { border-color: #2f8bff; color: #fff; }
+  #gtp .btn.pri { background: linear-gradient(90deg, #1d5fd0, #c81e4a); border-color: transparent; color: #fff; }
+  #gtp .btn.dan { color: #ff8fa5; border-color: #5c1d2e; }
+  #gtp .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  #gtp .grow { flex: 1; }
+  #gtp .tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid #22345a; color: #9fb2d0; }
+  #gtp .tag.ok { color: #77ffc0; border-color: #1d6b4a; background: rgba(29, 107, 74, .18); }
+  #gtp .tag.no { color: #ff9db0; border-color: #6b1d33; background: rgba(107, 29, 51, .2); }
+  #gtp .tag.pt { color: #8fc4ff; border-color: #2f8bff; background: rgba(47, 139, 255, .12); }
+  #gtp .num { font-size: 26px; font-weight: 900; letter-spacing: .5px; margin: 4px 0; }
+  #gtp .lbl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #8ea6c8; font-weight: 800; }
+  #gtp .muted { color: #7f93b3; font-size: 12px; }
+  #gtp .pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  #gtp .pill { background: #0b1324; border: 1px solid #1b2b49; color: #9fb2d0; border-radius: 999px; padding: 7px 13px; font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: .6px; font-family: 'Rajdhani'; }
+  #gtp .pill.sel { background: linear-gradient(90deg, #1d5fd0, #c81e4a); color: #fff; border-color: transparent; }
+  #gtp .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  #gtp .table th { text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #8ea6c8; border-bottom: 1px solid #1b2b49; padding: 8px 6px; }
+  #gtp .table td { padding: 9px 6px; border-bottom: 1px solid #101b30; }
+  #gtp .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #0f1b31; border: 1px solid #2f8bff; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; z-index: 100000; box-shadow: 0 0 20px rgba(47, 139, 255, .35); }
+  @media(max-width:520px) { #gtp { padding: 14px 10px 40px; } #gtp .num { font-size: 22px; } }
 </style>
+</head>
+<body>
 
-<div id="gtp">
-  <div class="wrap">
-    <div class="top">
-      <span class="logo">GT Diário · Painel</span>
-      <span class="sp"></span>
-      <button class="x" onclick="gtpFechar()">FECHAR</button>
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <div class="logo">GT Diário Brawl</div>
+    <div>
+      <button class="btn-nav" id="navLogin" onclick="mostrarView('loginView')">Entrar</button>
+      <button class="btn-nav" id="navAdmin" style="display:none" onclick="abrirPainel('salas')">Painel Admin</button>
+      <button class="btn-nav" id="navSair" style="display:none" onclick="logout()">Sair</button>
     </div>
-    <div class="tabs">
-      <button class="tab" data-tab="salas" onclick="gtpTab('salas')">Config. Salas</button>
-      <button class="tab" data-tab="minhas" onclick="gtpTab('minhas')">Minhas Salas</button>
-      <button class="tab" data-tab="pontos" onclick="gtpTab('pontos')">Painel de Pontos</button>
-      <button class="tab" data-tab="resumo" onclick="gtpTab('resumo')">Resumo Geral</button>
+  </nav>
+
+  <!-- HOME PÚBLICA -->
+  <main id="homeView" class="active">
+    <div style="text-align: center; margin-top: 50px;">
+      <h1 style="font-size: 48px; background: linear-gradient(90deg, #00d4ff, #a855f7); -webkit-background-clip: text; color: transparent;">Bem-vindo ao GT Diário</h1>
+      <p style="color: #a0a0b0; margin-top: 10px;">O campeonato diário de Brawl Stars com prêmios por vitória e kill.</p>
+      <button class="btn-primary" style="max-width: 200px; margin-top: 30px;" onclick="mostrarView('loginView')">Acessar Sistema</button>
     </div>
-    <div id="gtpBody"></div>
+  </main>
+
+  <!-- LOGIN SIMULADO -->
+  <main id="loginView">
+    <div class="center-box">
+      <h2 style="text-align: center; margin-bottom: 20px; color: #00d4ff;">Acesso Admin</h2>
+      <p class="muted" style="text-align: center; margin-bottom: 20px;">Digite seu telefone (apenas admins)</p>
+      <input type="text" id="loginTelefone" placeholder="Ex: 7797400411">
+      <button class="btn-primary" onclick="fazerLogin()">Entrar</button>
+      <p style="text-align: center; margin-top: 15px; font-size: 12px; color: #a0a0b0;"><a href="#" onclick="mostrarView('homeView')" style="color: #00d4ff;">Voltar</a></p>
+    </div>
+  </main>
+
+  <!-- ============================================== -->
+  <!-- PAINEL NOVO DO USUÁRIO (O CÓDIGO QUE VC MANDOU) -->
+  <!-- ============================================== -->
+  <div id="gtp">
+    <div class="wrap">
+      <div class="top">
+        <span class="logo">GT Diário · Painel</span>
+        <span class="sp"></span>
+        <button class="x" onclick="gtpFechar()">FECHAR</button>
+      </div>
+      <div class="tabs">
+        <button class="tab" data-tab="salas" onclick="gtpTab('salas')">Config. Salas</button>
+        <button class="tab" data-tab="minhas" onclick="gtpTab('minhas')">Minhas Salas</button>
+        <button class="tab" data-tab="pontos" onclick="gtpTab('pontos')">Painel de Pontos</button>
+        <button class="tab" data-tab="resumo" onclick="gtpTab('resumo')">Resumo Geral</button>
+      </div>
+      <div id="gtpBody"></div>
+    </div>
   </div>
-</div>
 
-<script>
-(function(){
-  function dbOrNull(){
-    try{
-      if (window.db && typeof window.db.ref === 'function') return window.db;
-      if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) return firebase.database();
-    }catch(e){}
-    return null;
-  }
-  var MONEY = function(n){ return (Number(n)||0).toFixed(2).replace('.',','); };
-  var MODS  = [['normal','NORMAL'],['metade','METADE'],['especial','ESPECIAL'],['1v1','1V1'],['mini','MINI']];
-  var MODN  = {}; MODS.forEach(function(m){ MODN[m[0]] = m[1]; });
+  <!-- SDK DO FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
-  var gtpAtual = 'salas';
-
-  window.gtpFechar = function(){ document.getElementById('gtp').classList.remove('on'); };
-  window.gtpTab = function(t){ gtpAtual = t; pintar(); };
-
-  function el(html){ var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
-  function toast(msg){
-    var t = el('<div class="toast">'+msg+'</div>'); document.body.appendChild(t);
-    setTimeout(function(){ t.remove(); }, 2600);
-  }
-  function ehAdmin(){
-    try{
-      if (typeof window.isAdmin === 'boolean') return window.isAdmin;
-      if (typeof window.ehAdmin === 'function') return !!window.ehAdmin();
-    }catch(e){}
-    return true;
-  }
-  window.abrirPainel = function(t){
-    if(!ehAdmin()) return toast('Acesso restrito a administradores.');
-    document.getElementById('gtp').classList.add('on');
-    gtpTab(t || 'salas');
-  };
-
-  function asList(val){
-    var out = []; if(!val) return out;
-    if (Array.isArray(val)) { val.forEach(function(v,i){ if(v) out.push({key:String(i), d:v}); }); return out; }
-    Object.keys(val).forEach(function(k){ var v = val[k]; if(v && typeof v === 'object') out.push({key:k, d:v}); });
-    return out;
-  }
-  function nomeSala(key, d){ return d.nome || d.name || d.titulo || d.sala || key; }
-  function vagasSala(d){ var v = d.vagas != null ? d.vagas : (d.limite != null ? d.limite : d.max); return v == null ? '' : v; }
-  function statusSala(d){
-    if (typeof d.inscricoesAbertas === 'boolean') return d.inscricoesAbertas ? 'aberta' : 'fechada';
-    if (typeof d.inscricoes === 'boolean') return d.inscricoes ? 'aberta' : 'fechada';
-    var s = String(d.status || d.inscricoes || d.estado || '').toLowerCase();
-    return (s.indexOf('aber') > -1 || s === 'true') ? 'aberta' : 'fechada';
-  }
-  function contaInscritos(d){
-    var n = 0;
-    ['inscritos','participantes','jogadores','players'].forEach(function(f){
-      if (d[f]) n = Math.max(n, asList(d[f]).length);
-    });
-    return n;
-  }
-
-  function telaSalas(){
-    var box = el('<div><h3>Configuração de salas</h3><div id="gsLista" class="grid"></div></div>');
-    var lista = box.querySelector('#gsLista');
-    var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
-
-    db.ref('Salas').once('value').then(function(snap){
-      lista.innerHTML = '';
-      var arr = asList(snap.val());
-      if(!arr.length){ lista.appendChild(el('<div class="card muted">Nenhuma sala cadastrada ainda.</div>')); return; }
-      arr.forEach(function(it){
-        var d = it.d, st = statusSala(d), vagas = vagasSala(d), n = contaInscritos(d);
-        var c = el(
-          '<div class="card n">'+
-            '<div style="display:flex;gap:8px;align-items:center">'+
-              '<strong class="grow" style="font-size:16px">'+nomeSala(it.key,d)+'</strong>'+
-              '<span class="tag '+(st==='aberta'?'ok':'no')+'">'+(st==='aberta'?'INSCRIÇÕES ABERTAS':'INSCRIÇÕES FECHADAS')+'</span>'+
-            '</div>'+
-            '<div class="pills">'+
-              '<span class="tag pt">'+(vagas!==''?n+'/'+vagas:'LIMITE SEM VAGAS')+'</span>'+
-              '<span class="tag">'+String(d.tipo||'NORMAL').toUpperCase()+'</span>'+
-              '<span class="tag pt">'+(Number(d.valor||0)>0? MONEY(d.valor)+' REAIS':'ENTRADA NÃO DEFINIDA')+'</span>'+
-            '</div>'+
-            '<label>Nome da sala</label><input class="f-nome" value="'+String(nomeSala(it.key,d)).replace(/"/g,'&quot;')+'">'+
-            '<label>Vagas</label><input class="f-vagas" type="number" min="0" value="'+(vagas!==''?vagas:'')+'" placeholder="vazio = sem limite">'+
-            '<label>Responsável</label><input class="f-resp" value="'+String(d.responsavel||d.admin||'').replace(/"/g,'&quot;')+'">'+
-            '<label>Tipo de sala</label><select class="f-tipo">'+
-              ['Normal','Especial','Metade','1v1','Mini'].map(function(t){
-                return '<option'+(String(d.tipo||'').toLowerCase()===t.toLowerCase()?' selected':'')+'>'+t+'</option>';
-              }).join('')+
-            '</select>'+
-            '<label>Regras</label><textarea class="f-regras">'+String(d.regras||'')+'</textarea>'+
-            '<div class="row">'+
-              '<button class="btn pri grow a-salvar">SALVAR</button>'+
-              '<button class="btn a-toggle">'+(st==='aberta'?'FECHAR':'ABRIR')+'</button>'+
-              '<button class="btn a-inscritos">INSCRITOS ('+n+')</button>'+
-              '<button class="btn dan a-encerrar">ENCERRAR</button>'+
-            '</div>'+
-          '</div>');
-        c.querySelector('.a-salvar').onclick = function(){
-          var up = {
-            nome: c.querySelector('.f-nome').value.trim(),
-            vagas: c.querySelector('.f-vagas').value === '' ? null : Number(c.querySelector('.f-vagas').value),
-            responsavel: c.querySelector('.f-resp').value.trim(),
-            tipo: c.querySelector('.f-tipo').value,
-            regras: c.querySelector('.f-regras').value.trim()
-          };
-          db.ref('Salas/'+it.key).update(up).then(function(){ toast('Sala atualizada.'); gtpTab('salas'); });
-        };
-        c.querySelector('.a-toggle').onclick = function(){
-          var abrir = (st !== 'aberta'); var up = {}; up['inscricoesAbertas'] = abrir;
-          db.ref('Salas/'+it.key).update(up).then(function(){ toast(abrir?'Inscrições abertas.':'Inscrições fechadas.'); gtpTab('salas'); });
-        };
-        c.querySelector('.a-inscritos').onclick = function(){ painelInscritos(it.key, nomeSala(it.key,d)); };
-        c.querySelector('.a-encerrar').onclick = function(){
-          if(!confirm('Encerrar a partida de "'+nomeSala(it.key,d)+'"?')) return;
-          db.ref('Salas/'+it.key).update({ encerrada:true, inscricoesAbertas:false })
-            .then(function(){ toast('Partida encerrada.'); gtpTab('salas'); });
-        };
-        lista.appendChild(c);
-      });
-    });
-
-    var nova = el(
-      '<div class="card" style="margin-bottom:16px">'+
-        '<div class="lbl">Criar nova sala</div>'+
-        '<div class="grid" style="margin-top:8px">'+
-          '<div><label>Nome da sala</label><input class="n-nome" placeholder="Ex: Caverna Convolsiva"></div>'+
-          '<div><label>Vagas</label><input class="n-vagas" type="number" min="0" placeholder="vazio = sem limite"></div>'+
-          '<div><label>Responsável</label><input class="n-resp"></div>'+
-          '<div><label>Tipo</label><select class="n-tipo"><option>Normal</option><option>Especial</option><option>Metade</option><option>1v1</option><option>Mini</option></select></div>'+
-          '<div><label>Valor da entrada (REAIS)</label><input class="n-valor" placeholder="Ex: 5,00"></div>'+
-        '</div>'+
-        '<label>Regras</label><textarea class="n-regras"></textarea>'+
-        '<div class="row"><button class="btn pri a-criar">+ CRIAR SALA</button></div>'+
-      '</div>');
-    nova.querySelector('.a-criar').onclick = function(){
-      var nome = nova.querySelector('.n-nome').value.trim();
-      if(!nome) return toast('Dê um nome à sala.');
-      var vagas = nova.querySelector('.n-vagas').value;
-      db.ref('Salas').push({
-        nome: nome,
-        vagas: vagas === '' ? null : Number(vagas),
-        responsavel: nova.querySelector('.n-resp').value.trim(),
-        tipo: nova.querySelector('.n-tipo').value,
-        regras: nova.querySelector('.n-regras').value.trim(),
-        valor: Number(String(nova.querySelector('.n-valor').value).replace(',','.')) || 0,
-        inscricoesAbertas: true,
-        encerrada: false,
-        criadaEm: Date.now()
-      }).then(function(){ toast('Sala criada.'); gtpTab('salas'); });
+  <script>
+    // ==========================================
+    // 1. CONFIGURAÇÃO DO FIREBASE
+    // ==========================================
+    // COLE SEU firebaseConfig AQUI! Deixei um exemplo baseado na URL que vi na sua foto
+    var firebaseConfig = {
+      apiKey: "SUA_API_KEY_AQUI", // Se você não tiver, o banco ainda pode funcionar em modo de teste
+      authDomain: "gt-diario.firebaseapp.com",
+      databaseURL: "https://gt-diario-default-rtdb.firebaseio.com",
+      projectId: "gt-diario",
+      storageBucket: "gt-diario.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abc123"
     };
-    box.insertBefore(nova, box.firstChild.nextSibling);
-    return box;
-  }
+    
+    // Inicializa Firebase
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.database();
+    window.db = db; // Torna global para o painel usar
 
-  function telaMinhas(){
-    var box = el('<div><h3>Minhas salas</h3><div class="grid" id="gmLista"></div></div>');
-    var lista = box.querySelector('#gmLista');
-    var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
-    db.ref('Salas').once('value').then(function(snap){
-      lista.innerHTML = '';
-      var arr = asList(snap.val());
-      if(!arr.length){ lista.appendChild(el('<div class="card muted">Nenhuma sala cadastrada.</div>')); return; }
-      arr.forEach(function(it){
-        var d = it.d, st = statusSala(d), n = contaInscritos(d), vagas = vagasSala(d);
-        var c = el(
-          '<div class="card">'+
-            '<strong style="font-size:16px">'+nomeSala(it.key,d)+'</strong>'+
-            '<div class="pills">'+
-              '<span class="tag pt">'+n+' PARTICIPANTE'+(n===1?'':'S')+'</span>'+
-              '<span class="tag pt">'+(vagas!==''? 'VAGAS: '+vagas:'VAGAS: SEM LIMITE')+'</span>'+
-              '<span class="tag '+(st==='aberta'?'ok':'no')+'">'+(st==='aberta'?'ABERTA':'FECHADA')+'</span>'+
-            '</div>'+
-            '<div class="muted">'+(d.regras ? String(d.regras).slice(0,90) : 'Sem regras cadastradas.')+'</div>'+
-            '<div class="row">'+
-              '<button class="btn grow a-conf">CONFIGURAÇÕES</button>'+
-              '<button class="btn grow a-ins">INSCRITOS ('+n+')</button>'+
-            '</div>'+
-          '</div>');
-        c.querySelector('.a-conf').onclick = function(){ gtpTab('salas'); };
-        c.querySelector('.a-ins').onclick = function(){ painelInscritos(it.key, nomeSala(it.key,d)); };
-        lista.appendChild(c);
+    // ==========================================
+    // 2. CONTROLE DE VIEWS E LOGIN SIMULADO
+    // ==========================================
+    var isAdmin = false;
+    window.isAdmin = false;
+
+    function mostrarView(id) {
+      document.querySelectorAll('main').forEach(m => m.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function fazerLogin() {
+      var tel = document.getElementById('loginTelefone').value.trim();
+      if (!tel) return alert('Digite o telefone!');
+
+      // Verifica no Firebase se o telefone está em adm/
+      db.ref('adm/' + tel).once('value').then(function(snap) {
+        if (snap.exists() && snap.val() === true) {
+          isAdmin = true;
+          window.isAdmin = true;
+          alert('Login de ADMIN realizado com sucesso!');
+          mostrarView('homeView'); // Volta pra home
+          document.getElementById('navLogin').style.display = 'none';
+          document.getElementById('navAdmin').style.display = 'block';
+          document.getElementById('navSair').style.display = 'block';
+        } else {
+          alert('Acesso negado. Este telefone não é de um administrador.');
+        }
+      }).catch(function(err) {
+        alert('Erro ao conectar no Firebase: ' + err.message);
       });
-    });
-    return box;
-  }
+    }
 
-  function painelInscritos(key, nome){
-    var db = dbOrNull(); if(!db) return;
-    db.ref('Salas/'+key).once('value').then(function(snap){
-      var d = snap.val() || {}, arr = asList(d.inscritos || d.participantes || d.jogadores || {});
-      var linhas = arr.length ? arr.map(function(x){
-        return '<tr><td>'+String(x.d.nome || x.d.name || x.key)+'</td><td>'+String(x.d.telefone || x.d.tel || x.key)+'</td></tr>';
-      }).join('') : '<tr><td colspan="2" class="muted">Nenhum inscrito.</td></tr>';
-      var m = el('<div class="card n" style="margin:0 0 18px">'+
-        '<div style="display:flex;gap:8px"><strong class="grow">'+nome+'</strong><button class="x a-x">OK</button></div>'+
-        '<table class="table"><thead><tr><th>Nome</th><th>Telefone</th></tr></thead><tbody>'+linhas+'</tbody></table></div>');
-      m.querySelector('.a-x').onclick = function(){ m.remove(); };
-      var body = document.getElementById('gtpBody'); if(body) body.insertBefore(m, body.firstChild);
-    });
-  }
+    function logout() {
+      isAdmin = false;
+      window.isAdmin = false;
+      document.getElementById('navLogin').style.display = 'block';
+      document.getElementById('navAdmin').style.display = 'none';
+      document.getElementById('navSair').style.display = 'none';
+      gtpFechar();
+      mostrarView('homeView');
+    }
 
-  var fAdmin = 'TODOS', fMod = 'TODAS';
-  function telaPontos(){
-    var box = el('<div><h3>Painel de desempenho · pontos</h3>'+
-      '<div id="gPills"></div><div id="gCards" class="grid"></div></div>');
-    var pills = box.querySelector('#gPills'), cards = box.querySelector('#gCards');
-    var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
-
-    db.ref('lucro').once('value').then(function(snap){
-      var dados = snap.val() || {};
-      var admins = Object.keys(dados);
-
-      function desenhar(){
-        pills.innerHTML = ''; cards.innerHTML = '';
-        var p1 = el('<div class="pills"></div>');
-        ['TODOS'].concat(admins).forEach(function(a){
-          var b = el('<button class="pill'+(fAdmin===a?' sel':'')+'">'+a.toUpperCase()+'</button>');
-          b.onclick = function(){ fAdmin = a; desenhar(); }; p1.appendChild(b);
-        });
-        pills.appendChild(p1);
-
-        var p2 = el('<div class="pills"></div>');
-        ['TODAS'].concat(MODS.map(function(m){ return m[0]; })).forEach(function(m){
-          var b = el('<button class="pill'+(fMod===m?' sel':'')+'">'+(m==='TODAS'?'TODAS AS MODALIDADES':MODN[m])+'</button>');
-          b.onclick = function(){ fMod = m; desenhar(); }; p2.appendChild(b);
-        });
-        pills.appendChild(p2);
-
-        var total = 0, partidas = 0;
-        admins.forEach(function(adm){
-          if (fAdmin !== 'TODOS' && fAdmin !== adm) return;
-          var mods = dados[adm] || {}, somaAdm = 0, jogosAdm = 0;
-          Object.keys(mods).forEach(function(mk){
-            if (fMod !== 'TODAS' && fMod !== mk) return;
-            somaAdm += Number(mods[mk].valor) || 0;
-            jogosAdm += Number(mods[mk].diarios) || 0;
-          });
-          total += somaAdm; partidas += jogosAdm;
-
-          var c = el('<div class="card n">'+
-            '<div class="lbl">Administrador</div><strong style="font-size:17px">'+adm.toUpperCase()+'</strong>'+
-            '<div class="num">'+MONEY(somaAdm)+' REAIS</div>'+
-            '<div class="lbl">SALDO DE PONTOS</div>'+
-            '<div class="muted" style="margin-top:6px">PARTIDAS REALIZADAS: '+jogosAdm+'</div>'+
-            '<div class="pills m-mods"></div>'+
-            '<div class="row">'+
-              '<input class="e-mod grow" placeholder="modalidade (ex: normal)">'+
-              '<input class="e-pt" style="max-width:110px" placeholder="pontos">'+
-            '</div>'+
-            '<div class="row"><button class="btn pri grow a-add">REGISTRAR</button><button class="btn a-sub">AJUSTAR (-)</button></div>'+
-          '</div>');
-
-          var mp = c.querySelector('.m-mods');
-          Object.keys(mods).forEach(function(mk){
-            var v = Number(mods[mk].valor) || 0, d = Number(mods[mk].diarios) || 0;
-            mp.appendChild(el('<span class="tag pt">'+(MODN[mk] || mk.toUpperCase())+': '+MONEY(v)+' REAIS · '+d+'d</span>'));
-          });
-
-          function gravar(sinal){
-            var mk = (c.querySelector('.e-mod').value || (fMod !== 'TODAS' ? fMod : '')).trim().toLowerCase();
-            if (!mk) return toast('Escolha a modalidade.');
-            var v = Number(String(c.querySelector('.e-pt').value).replace(',','.'));
-            if (!v || isNaN(v)) return toast('Digite os pontos.');
-            var atual = (dados[adm] && dados[adm][mk]) || {valor:0, diarios:0};
-            var up = { valor: (Number(atual.valor)||0) + sinal*v,
-                       diarios: (Number(atual.diarios)||0) + (sinal > 0 ? 1 : (Number(atual.diarios) > 0 ? -1 : 0)) };
-            db.ref('lucro/'+adm+'/'+mk).update(up).then(function(){ toast('Pontos registrados.'); gtpTab('pontos'); });
-          }
-          c.querySelector('.a-add').onclick = function(){ gravar(1); };
-          c.querySelector('.a-sub').onclick = function(){ gravar(-1); };
-          cards.appendChild(c);
-        });
-
-        cards.appendChild(el('<div class="card"><div class="lbl">TOTAL DE REAL</div>'+
-          '<div class="num">'+MONEY(total)+' REAIS</div>'+
-          '<div class="lbl">PARTIDAS REALIZADAS</div><div class="num">'+partidas+'</div></div>'));
+    // ==========================================
+    // 3. O PAINEL (CÓDIGO ORIGINAL DO USUÁRIO)
+    // ==========================================
+    (function(){
+      function dbOrNull(){
+        try {
+          if (window.db && typeof window.db.ref === 'function') return window.db;
+          if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) return firebase.database();
+        } catch(e){}
+        return null;
       }
-      desenhar();
-    });
-    return box;
-  }
+      
+      var MONEY = function(n){ return (Number(n)||0).toFixed(2).replace('.',','); };
+      var MODS  = [['normal','NORMAL'],['metade','METADE'],['especial','ESPECIAL'],['1v1','1V1'],['mini','MINI']];
+      var MODN  = {}; MODS.forEach(function(m){ MODN[m[0]] = m[1]; });
 
-  function telaResumo(){
-    var box = el('<div><h3>Resumo geral</h3><div class="grid" id="gr"></div></div>');
-    var g = box.querySelector('#gr');
-    var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
-    db.ref('lucro').once('value').then(function(snap){
-      var dados = snap.val() || {}, tot = 0, jogos = 0, porMod = {};
-      Object.keys(dados).forEach(function(adm){
-        Object.keys(dados[adm] || {}).forEach(function(mk){
-          var v = Number(dados[adm][mk].valor) || 0, d = Number(dados[adm][mk].diarios) || 0;
-          tot += v; jogos += d;
-          porMod[mk] = porMod[mk] || {v:0, d:0};
-          porMod[mk].v += v; porMod[mk].d += d;
-        });
-      });
-      g.appendChild(el('<div class="card n"><div class="lbl">Total de pontos</div>'+
-        '<div class="num">'+MONEY(tot)+' REAIS</div></div>'));
-      g.appendChild(el('<div class="card"><div class="lbl">Partidas realizadas</div>'+
-        '<div class="num">'+jogos+'</div></div>'));
-      Object.keys(porMod).forEach(function(mk){
-        g.appendChild(el('<div class="card"><div class="lbl">REAIS POR MODALIDADE · '+((MODN[mk]||mk.toUpperCase()))+'</div>'+
-          '<div class="num">'+MONEY(porMod[mk].v)+' REAIS</div>'+
-          '<div class="muted">PARTIDAS: '+porMod[mk].d+'</div></div>'));
-      });
-      var linhas = Object.keys(dados).map(function(adm){
-        var v = 0, d = 0;
-        Object.keys(dados[adm]||{}).forEach(function(mk){
-          v += Number(dados[adm][mk].valor)||0; d += Number(dados[adm][mk].diarios)||0;
-        });
-        return '<tr><td>'+adm.toUpperCase()+'</td><td>'+MONEY(v)+' REAIS</td><td>'+d+'</td></tr>';
-      }).join('');
-      g.appendChild(el('<div class="card" style="grid-column:1/-1"><div class="lbl" style="margin-bottom:8px">'+
-        'Desempenho por administrador</div><table class="table"><thead><tr><th>Admin</th><th>Pontos</th>'+
-        '<th>Partidas</th></tr></thead><tbody>'+linhas+'</tbody></table></div>'));
-    });
-    return box;
-  }
+      var gtpAtual = 'salas';
 
-  function pintar(){
-    var body = document.getElementById('gtpBody'); if(!body) return;
-    document.querySelectorAll('#gtp .tab').forEach(function(b){
-      b.classList.toggle('sel', b.getAttribute('data-tab') === gtpAtual);
-    });
-    body.innerHTML = '';
-    var tela = gtpAtual === 'minhas' ? telaMinhas() : gtpAtual === 'pontos' ? telaPontos()
-             : gtpAtual === 'resumo' ? telaResumo() : telaSalas();
-    body.appendChild(tela);
-  }
-})();
-</script>
+      window.gtpFechar = function(){ document.getElementById('gtp').classList.remove('on'); };
+      window.gtpTab = function(t){ gtpAtual = t; pintar(); };
+
+      function el(html){ var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+      function toast(msg){
+        var t = el('<div class="toast">'+msg+'</div>'); document.body.appendChild(t);
+        setTimeout(function(){ t.remove(); }, 2600);
+      }
+      function ehAdmin(){
+        try {
+          if (typeof window.isAdmin === 'boolean') return window.isAdmin;
+          if (typeof window.ehAdmin === 'function') return !!window.ehAdmin();
+        } catch(e){}
+        return true;
+      }
+      
+      window.abrirPainel = function(t){
+        if(!ehAdmin()) return toast('Acesso restrito a administradores.');
+        document.getElementById('gtp').classList.add('on');
+        gtpTab(t || 'salas');
+      };
+
+      function asList(val){
+        var out = []; if(!val) return out;
+        if (Array.isArray(val)) { val.forEach(function(v,i){ if(v) out.push({key:String(i), d:v}); }); return out; }
+        Object.keys(val).forEach(function(k){ var v = val[k]; if(v && typeof v === 'object') out.push({key:k, d:v}); });
+        return out;
+      }
+      function nomeSala(key, d){ return d.nome || d.name || d.titulo || d.sala || key; }
+      function vagasSala(d){ var v = d.vagas != null ? d.vagas : (d.limite != null ? d.limite : d.max); return v == null ? '' : v; }
+      function statusSala(d){
+        if (typeof d.inscricoesAbertas === 'boolean') return d.inscricoesAbertas ? 'aberta' : 'fechada';
+        if (typeof d.inscricoes === 'boolean') return d.inscricoes ? 'aberta' : 'fechada';
+        var s = String(d.status || d.inscricoes || d.estado || '').toLowerCase();
+        return (s.indexOf('aber') > -1 || s === 'true') ? 'aberta' : 'fechada';
+      }
+      function contaInscritos(d){
+        var n = 0;
+        ['inscritos','participantes','jogadores','players'].forEach(function(f){
+          if (d[f]) n = Math.max(n, asList(d[f]).length);
+        });
+        return n;
+      }
+
+      // --- ABA CONFIG. SALAS ---
+      function telaSalas(){
+        var box = el('<div><h3>Configuração de salas</h3><div id="gsLista" class="grid"></div></div>');
+        var lista = box.querySelector('#gsLista');
+        var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
+
+        db.ref('Salas').once('value').then(function(snap){
+          lista.innerHTML = '';
+          var arr = asList(snap.val());
+          if(!arr.length){ lista.appendChild(el('<div class="card muted">Nenhuma sala cadastrada ainda.</div>')); return; }
+          arr.forEach(function(it){
+            var d = it.d, st = statusSala(d), vagas = vagasSala(d), n = contaInscritos(d);
+            var c = el(
+              '<div class="card n">'+
+                '<div style="display:flex;gap:8px;align-items:center">'+
+                  '<strong class="grow" style="font-size:16px">'+nomeSala(it.key,d)+'</strong>'+
+                  '<span class="tag '+(st==='aberta'?'ok':'no')+'">'+(st==='aberta'?'INSCRIÇÕES ABERTAS':'INSCRIÇÕES FECHADAS')+'</span>'+
+                '</div>'+
+                '<div class="pills">'+
+                  '<span class="tag pt">'+(vagas!==''?n+'/'+vagas:'LIMITE SEM VAGAS')+'</span>'+
+                  '<span class="tag">'+String(d.tipo||'NORMAL').toUpperCase()+'</span>'+
+                  '<span class="tag pt">'+(Number(d.valor||0)>0? MONEY(d.valor)+' REAIS':'ENTRADA NÃO DEFINIDA')+'</span>'+
+                '</div>'+
+                '<label>Nome da sala</label><input class="f-nome" value="'+String(nomeSala(it.key,d)).replace(/"/g,'&quot;')+'">'+
+                '<label>Vagas</label><input class="f-vagas" type="number" min="0" value="'+(vagas!==''?vagas:'')+'" placeholder="vazio = sem limite">'+
+                '<label>Responsável</label><input class="f-resp" value="'+String(d.responsavel||d.admin||'').replace(/"/g,'&quot;')+'">'+
+                '<label>Tipo de sala</label><select class="f-tipo">'+
+                  ['Normal','Especial','Metade','1v1','Mini'].map(function(t){
+                    return '<option'+(String(d.tipo||'').toLowerCase()===t.toLowerCase()?' selected':'')+'>'+t+'</option>';
+                  }).join('')+
+                '</select>'+
+                '<label>Regras</label><textarea class="f-regras">'+String(d.regras||'')+'</textarea>'+
+                '<div class="row">'+
+                  '<button class="btn pri grow a-salvar">SALVAR</button>'+
+                  '<button class="btn a-toggle">'+(st==='aberta'?'FECHAR':'ABRIR')+'</button>'+
+                  '<button class="btn a-inscritos">INSCRITOS ('+n+')</button>'+
+                  '<button class="btn dan a-encerrar">ENCERRAR</button>'+
+                '</div>'+
+              '</div>');
+            c.querySelector('.a-salvar').onclick = function(){
+              var up = {
+                nome: c.querySelector('.f-nome').value.trim(),
+                vagas: c.querySelector('.f-vagas').value === '' ? null : Number(c.querySelector('.f-vagas').value),
+                responsavel: c.querySelector('.f-resp').value.trim(),
+                tipo: c.querySelector('.f-tipo').value,
+                regras: c.querySelector('.f-regras').value.trim()
+              };
+              db.ref('Salas/'+it.key).update(up).then(function(){ toast('Sala atualizada.'); gtpTab('salas'); });
+            };
+            c.querySelector('.a-toggle').onclick = function(){
+              var abrir = (st !== 'aberta'); var up = {}; up['inscricoesAbertas'] = abrir;
+              db.ref('Salas/'+it.key).update(up).then(function(){ toast(abrir?'Inscrições abertas.':'Inscrições fechadas.'); gtpTab('salas'); });
+            };
+            c.querySelector('.a-inscritos').onclick = function(){ painelInscritos(it.key, nomeSala(it.key,d)); };
+            c.querySelector('.a-encerrar').onclick = function(){
+              if(!confirm('Encerrar a partida de "'+nomeSala(it.key,d)+'"?')) return;
+              db.ref('Salas/'+it.key).update({ encerrada:true, inscricoesAbertas:false })
+                .then(function(){ toast('Partida encerrada.'); gtpTab('salas'); });
+            };
+            lista.appendChild(c);
+          });
+        });
+
+        var nova = el(
+          '<div class="card" style="margin-bottom:16px">'+
+            '<div class="lbl">Criar nova sala</div>'+
+            '<div class="grid" style="margin-top:8px">'+
+              '<div><label>Nome da sala</label><input class="n-nome" placeholder="Ex: Caverna Convolsiva"></div>'+
+              '<div><label>Vagas</label><input class="n-vagas" type="number" min="0" placeholder="vazio = sem limite"></div>'+
+              '<div><label>Responsável</label><input class="n-resp"></div>'+
+              '<div><label>Tipo</label><select class="n-tipo"><option>Normal</option><option>Especial</option><option>Metade</option><option>1v1</option><option>Mini</option></select></div>'+
+              '<div><label>Valor da entrada (REAIS)</label><input class="n-valor" placeholder="Ex: 5,00"></div>'+
+            '</div>'+
+            '<label>Regras</label><textarea class="n-regras"></textarea>'+
+            '<div class="row"><button class="btn pri a-criar">+ CRIAR SALA</button></div>'+
+          '</div>');
+        nova.querySelector('.a-criar').onclick = function(){
+          var nome = nova.querySelector('.n-nome').value.trim();
+          if(!nome) return toast('Dê um nome à sala.');
+          var vagas = nova.querySelector('.n-vagas').value;
+          db.ref('Salas').push({
+            nome: nome,
+            vagas: vagas === '' ? null : Number(vagas),
+            responsavel: nova.querySelector('.n-resp').value.trim(),
+            tipo: nova.querySelector('.n-tipo').value,
+            regras: nova.querySelector('.n-regras').value.trim(),
+            valor: Number(String(nova.querySelector('.n-valor').value).replace(',','.')) || 0,
+            inscricoesAbertas: true,
+            encerrada: false,
+            criadaEm: Date.now()
+          }).then(function(){ toast('Sala criada.'); gtpTab('salas'); });
+        };
+        box.insertBefore(nova, box.firstChild.nextSibling);
+        return box;
+      }
+
+      // --- ABA MINHAS SALAS ---
+      function telaMinhas(){
+        var box = el('<div><h3>Minhas salas</h3><div class="grid" id="gmLista"></div></div>');
+        var lista = box.querySelector('#gmLista');
+        var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não encontrado nesta página.</div>');
+        db.ref('Salas').once('value').then(function(snap){
+          lista.innerHTML = '';
+          var arr = asList(snap.val());
+          if(!arr.length){ lista.appendChild(el('<div class="card muted">Nenhuma sala cadastrada.</div>')); return; }
+          arr.forEach(function(it){
+            var d = it.d, st = statusSala(d), n = contaInscritos(d), vagas = vagasSala(d);
+            var c = el(
+              '<div class="card">'+
+                '<strong style="font-size:16px">'+nomeSala(it.key,d)+'</strong>'+
+                '<div class="pills">'+
+                  '<span class="tag pt">'+n+' PARTICIPANTE'+(n===1?'':'S')+'</span>'+
+                  '<span class="tag pt">'+(vagas!==''? 'VAGAS: '+vagas:'VAGAS: SEM LIMITE')+'</span>'+
+                  '<span class="tag '+(st==='aberta'?'ok':'no')+'">'+(st==='aberta'?'ABERTA':'FECHADA')+'</span>'+
+                '</div>'+
+                '<div class="muted">'+(d.regras ? String(d.regras).slice(0,90) : 'Sem regras cadastradas.')+'</div>'+
+                '<div class="row">'+
+                  '<button class="btn grow a-conf">CONFIGURAÇÕES</button>'+
+                  '<button class="btn grow a-ins">INSCRITOS ('+n+')</button>'+
+                '</div>'+
+              '</div>');
+            c.querySelector('.a-conf').onclick = function(){ gtpTab('salas'); };
+            c.querySelector('.a-ins').onclick = function(){ painelInscritos(it.key, nomeSala(it.key,d)); };
+            lista.appendChild(c);
+          });
+        });
+        return box;
+      }
+
+      // --- PAINEL DE INSCRITOS ---
+      function painelInscritos(key, nome){
+        var db = dbOrNull(); if(!db) return;
+        db.ref('Salas/'+key).once('value').then(function(snap){
+          var d = snap.val() || {}, arr = asList(d.inscritos || d.participantes || d.jogadores || {});
+          var linhas = arr.length ? arr.map(function(x){
+            return '<tr><td>'+String(x.d.nome || x.d.name || x.key)+'</td><td>'+String(x.d.telefone || x.d.tel || x.key)+'</td></tr>';
+          }).join('') : '<tr><td colspan="2" class="muted">Nenhum inscrito.</td></tr>';
+          var m = el('<div class="card n" style="margin:0 0 18px">'+
+            '<div style="display:flex;gap:8px"><strong class="grow">'+nome+'</strong><button class="x a-x">OK</button></div>'+
+            '<table class="table"><thead><tr><th>Nome</th><th>Telefone</th></tr></thead><tbody>'+linhas+'</tbody></table></div>');
+          m.querySelector('.a-x').onclick = function(){ m.remove(); };
+          var body = document.getElementById('gtpBody'); if(body) body.insertBefore(m, body.firstChild);
+        });
+      }
+
+      // --- ABA PONTOS ---
+      var fAdmin = 'TODOS', fMod = 'TODAS';
+      function telaPontos(){
+        var box = el('<div><h3>Painel de desempenho · pontos</h3>'+
+          '<div id="gPills"></div><div id="gCards" class="grid"></div></div>');
+        var pills = box.querySelector('#gPills'), cards = box.querySelector('#gCards');
+        var db = dbOrNull(); if(!db) return el('<div class="card">Firebase não
