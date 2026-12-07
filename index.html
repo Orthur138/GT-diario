@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GT Diário Brawl — Campeonato diário de Brawl Stars</title>
 <meta name="description" content="Salas diárias de Brawl Stars com ranking, prêmio por vitória e por kill e entrada grátis a cada 10 partidas.">
+<meta property="og:title" content="GT Diário Brawl">
+<meta property="og:description" content="Campeonato diário de Brawl Stars com prêmio por vitória e por kill.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,22 +32,36 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opa
   background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 0%,transparent 70%);}
 a{color:inherit;text-decoration:none;}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
-section{padding:54px 0 10px;position:relative;z-index:1;}
+section{padding:54px 0 10px;position:relative;z-index:1;scroll-margin-top:70px;}
 .eyebrow{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--red-l);margin-bottom:8px;}
 h2{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.15;margin-bottom:14px;}
 h2 em{font-style:normal;background:linear-gradient(100deg,#fff,#4d8ef0 55%,var(--red-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .lead{color:var(--muted);max-width:640px;font-size:1.08rem;}
 
 /* ===== NAV ===== */
-nav{position:sticky;top:0;z-index:50;background:rgba(6,10,22,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);}
+nav{position:sticky;top:0;z-index:50;background:rgba(6,10,22,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:1px;}
-.brand .mini{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:.8rem;
+.brand{display:flex;align-items:center;gap:10px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:1px;white-space:nowrap;}
+.brand .mini{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:.8rem;overflow:hidden;flex:none;
   background:linear-gradient(135deg,var(--blue),var(--red));
   clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);}
+.brand .mini img{width:100%;height:100%;object-fit:cover;display:block;}
 .nav-links{display:flex;gap:22px;font-weight:700;font-size:.95rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
 .nav-links a:hover{color:#fff;}
-@media(max-width:760px){.nav-links{display:none;}}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.burger{display:none;width:42px;height:40px;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:1.35rem;line-height:1;
+  background:rgba(120,175,255,.1);border:1px solid var(--line);}
+@media(max-width:760px){
+  .burger{display:inline-flex;}
+  .nav-links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,22,.98);
+    border-bottom:1px solid var(--line);padding:4px 20px 10px;max-height:calc(100vh - 62px);overflow-y:auto;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:15px 4px;border-bottom:1px solid var(--line2);font-size:1.02rem;color:#cfe0ff;}
+  .nav-links a:last-child{border-bottom:0;}
+  .brand{font-size:.82rem;gap:8px;}
+  .nav-right .btn-sm{padding:10px 14px;}
+}
+@media(max-width:360px){.brand span.txt{display:none;}}
 
 /* ===== BOTÕES ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:0;color:#fff;
@@ -57,30 +75,32 @@ nav{position:sticky;top:0;z-index:50;background:rgba(6,10,22,.82);-webkit-backdr
 /* ===== HERO ===== */
 .hero{padding:52px 0 30px;position:relative;z-index:1;}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr;text-align:center;}.hero .lead{margin:0 auto;}.cta{justify-content:center;}.stats{justify-content:center;}.hero-art{order:-1;}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;text-align:center;}.hero .lead{margin:0 auto;}.cta{justify-content:center;}.stats{justify-content:center;}.hero-art{order:-1;}.cta-help{margin-left:auto;margin-right:auto;}}
 .tag{display:inline-block;padding:6px 14px;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#cfe0ff;
   background:rgba(47,126,247,.14);border:1px solid var(--line);margin-bottom:18px;
   clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
 h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2rem,8vw,3.5rem);line-height:1.05;margin-bottom:18px;}
 h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#4d8ef0,var(--red-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(47,126,247,.35));}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 28px;}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 12px;}
+.cta-help{color:var(--muted);font-size:.98rem;max-width:520px;margin-bottom:26px;}
+.cta-help b{color:#cfe0ff;}
 .stats{display:grid;grid-template-columns:repeat(3,auto);gap:14px 26px;justify-content:start;}
 .stat b{display:block;font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;line-height:1.1;}
 .stat span{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;}
 @media(max-width:820px){.stats{justify-content:center;}}
 @media(max-width:420px){.stats{gap:10px 14px;}.stat span{font-size:.64rem;letter-spacing:1px;}.stat b{font-size:1.35rem;}}
 
-.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px;}
 .ring{position:absolute;border-radius:50%;border:1px dashed rgba(120,175,255,.35);animation:spin 40s linear infinite;}
-.ring.r1{width:300px;height:300px;}
-.ring.r2{width:236px;height:236px;border-color:rgba(229,51,61,.4);animation-duration:26s;animation-direction:reverse;}
+.ring.r1{width:320px;height:320px;}
+.ring.r2{width:256px;height:256px;border-color:rgba(229,51,61,.4);animation-duration:26s;animation-direction:reverse;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.emblem{position:relative;width:190px;height:190px;padding:3px;background:linear-gradient(135deg,var(--blue),transparent 40%,var(--red));
+.emblem{position:relative;width:210px;height:210px;padding:3px;background:linear-gradient(135deg,var(--blue),transparent 40%,var(--red));
   clip-path:polygon(40px 0,calc(100% - 40px) 0,100% 40px,100% calc(100% - 40px),calc(100% - 40px) 100%,40px 100%,0 calc(100% - 40px),0 40px);
   filter:drop-shadow(0 0 28px rgba(47,126,247,.45));}
 .emblem-in{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#16233f,#05070f 75%);
   clip-path:polygon(38px 0,calc(100% - 38px) 0,100% 38px,100% calc(100% - 38px),calc(100% - 38px) 100%,38px 100%,0 calc(100% - 38px),0 38px);}
-.emblem-in img{width:100%;height:100%;object-fit:cover;}
+.emblem-in img{width:100%;height:100%;object-fit:cover;display:block;}
 .emblem-in .gt{font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.4rem;background:linear-gradient(160deg,#fff,var(--blue) 55%,var(--red));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 .chip{position:absolute;padding:8px 14px;font-weight:700;font-size:.95rem;background:rgba(13,24,48,.92);border:1px solid var(--line);
   clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);animation:float 5s ease-in-out infinite;}
@@ -119,7 +139,7 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#4d8ef0,
 
 /* ===== SALAS ===== */
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px;}
-.room{padding:18px;}
+.room{padding:18px;display:block;}
 .room h4{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;}
 .room .row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;}
 .room .price{font-family:'Orbitron',sans-serif;font-weight:800;color:var(--green);font-size:1.05rem;}
@@ -141,9 +161,10 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#4d8ef0,
 .ri.t3 .pos{color:#e0904a;}
 
 /* ===== TABELA DE PRÊMIOS ===== */
-.tog{display:inline-flex;margin:22px 0 14px;background:#0a0f1e;border:1px solid var(--line2);padding:4px;gap:4px;}
+.tog{display:inline-flex;flex-wrap:wrap;margin:22px 0 14px;background:#0a0f1e;border:1px solid var(--line2);padding:4px;gap:4px;max-width:100%;}
 .tog button{background:none;border:0;color:#6b7da6;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:1px;padding:11px 18px;cursor:pointer;}
 .tog button.on{background:linear-gradient(115deg,var(--blue),var(--blue-d));color:#fff;}
+.mod-info{color:#cfe0ff;font-weight:700;margin:2px 0 12px;max-width:640px;}
 .tbl{width:100%;max-width:640px;border-collapse:collapse;}
 .tbl th{font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);}
 .tbl td{padding:13px 14px;border-bottom:1px solid var(--line2);font-weight:700;}
@@ -151,11 +172,24 @@ h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#4d8ef0,
 .tbl tr:hover td{background:rgba(47,126,247,.07);}
 .note{color:var(--muted);font-size:.92rem;margin-top:12px;max-width:640px;}
 
+/* ===== REGRAS ===== */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px;}
+@media(max-width:760px){.rules{grid-template-columns:1fr;}}
+.rule{padding:22px 20px 20px;}
+.rule .ic{font-size:1.7rem;line-height:1;margin-bottom:8px;}
+.rule h4{font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;}
+.rule p{color:#c9d7f5;font-size:1.02rem;line-height:1.45;}
+
 /* ===== FINAL ===== */
 .final{margin:60px 0 0;padding:46px 20px;text-align:center;position:relative;z-index:1;}
 .final h2{margin-bottom:10px;}
 .final .cta{justify-content:center;}
 footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26px 0 40px;margin-top:40px;color:#6b7da6;font-size:.88rem;text-align:center;}
+
+/* aviso */
+.aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);z-index:100;max-width:calc(100% - 32px);padding:14px 20px;
+  background:#1a2744;border:1px solid var(--red-l);color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;}
+.aviso.on{opacity:1;transform:translate(-50%,0);}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;}
 .rv.in{opacity:1;transform:none;}
@@ -166,15 +200,19 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#topo"><span class="mini">GT</span>DIÁRIO BRAWL</a>
-    <div class="nav-links">
+    <a class="brand" href="#topo"><span class="mini" id="miniLogo">GT</span><span class="txt">DIÁRIO BRAWL</span></a>
+    <div class="nav-links" id="navLinks">
       <a href="#sobre">O que é</a>
       <a href="#como">Como funciona</a>
       <a href="#salas">Salas</a>
       <a href="#ranking">Ranking</a>
       <a href="#premios">Prêmios</a>
+      <a href="#regras">Regras</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="app.html">Entrar</a>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="app.html" data-app>Entrar</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
   </div>
 </nav>
 
@@ -182,13 +220,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   <div class="wrap hero-grid">
     <div>
       <span class="tag">Campeonato diário • Brawl Stars</span>
-      <!-- FRASE DE IMPACTO: troque aqui se quiser outra -->
       <h1>Jogue. Suba no ranking.<em>Ganhe entrada grátis.</em></h1>
       <p class="lead">O GT Diário Brawl abre salas todos os dias para a comunidade. Você entra, joga, ganha por vitória e por kill — e quanto mais joga, mais perto fica da próxima entrada grátis.</p>
       <div class="cta">
-        <a class="btn btn-red" href="#" data-grupo>Entrar no grupo</a>
-        <a class="btn btn-ghost" href="app.html">Acessar a plataforma</a>
+        <a class="btn btn-primary" href="app.html" data-app>Entrar na plataforma</a>
       </div>
+      <p class="cta-help"><b>É na plataforma que tudo acontece:</b> você cria sua conta, escolhe a sala, paga via PIX e envia o seu resultado depois da partida.</p>
       <div class="stats">
         <div class="stat"><b id="stSalas">–</b><span>Salas abertas</span></div>
         <div class="stat"><b id="stJog">–</b><span>Jogadores no ranking</span></div>
@@ -210,7 +247,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
       <h3>Salas abertas todos os dias</h3>
       <p>Garanta sua vaga antes de lotar.</p>
     </div>
-    <a class="btn btn-ghost" href="app.html" style="background:rgba(6,10,22,.35);">Ver salas agora →</a>
+    <a class="btn btn-ghost" href="app.html" data-app style="background:rgba(6,10,22,.35);">Ver salas agora →</a>
   </div>
 </div>
 
@@ -220,7 +257,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     <div class="rv about-text">
       <div class="eyebrow">O que é</div>
       <h2>O <em>Diário Brawl</em> da comunidade GT</h2>
-      <!-- TEXTO: se tiver um texto seu, é só trocar os parágrafos abaixo -->
       <p>O Diário Brawl é um campeonato diário de Brawl Stars feito pela e para a comunidade. Todo dia o ADM abre salas privadas, os jogadores garantem a vaga, e a partida acontece valendo prêmio em dinheiro.</p>
       <p>Cada vitória e cada kill rendem um valor, que cresce conforme o número de jogadores na sala. Tudo fica registrado no ranking, e quem joga com frequência ganha entrada grátis.</p>
     </div>
@@ -263,7 +299,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     <h2>Top <em>jogadores</em></h2>
     <p class="lead">Quem mais jogou o Diário Brawl. O ranking completo fica dentro da plataforma.</p>
     <div class="rank" id="rank"><div class="empty">Carregando ranking…</div></div>
-    <p style="margin-top:18px;"><a class="btn btn-ghost btn-sm" href="app.html">Ver ranking completo →</a></p>
+    <p style="margin-top:18px;"><a class="btn btn-ghost btn-sm" href="app.html" data-app>Ver ranking completo →</a></p>
   </div>
 </section>
 
@@ -271,12 +307,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
 <section id="premios">
   <div class="wrap">
     <div class="eyebrow">Valores</div>
-    <h2>Quanto <em>vale</em> cada partida</h2>
-    <p class="lead">O prêmio por vitória e por kill depende de quantos jogadores entraram na sala.</p>
+    <h2>Tabela de <em>premiação</em></h2>
+    <p class="lead">A vitória tem valor fixo. O prêmio por kill é proporcional ao número de jogadores na sala, mantendo 25% de lucro para a organização.</p>
     <div class="tog" id="tog">
-      <button class="on" data-t="normal">🎯 Normal · R$ 5,00</button>
-      <button data-t="mini">⚡ Metade · R$ 2,50</button>
+      <button class="on" data-t="normal">🎯 Entrada R$ 5,00</button>
+      <button data-t="mini">⚡ Entrada R$ 2,50</button>
     </div>
+    <p class="mod-info" id="modInfo"></p>
     <table class="tbl">
       <thead><tr><th>Jogadores</th><th>🥇 Vitória</th><th>💀 Kill</th></tr></thead>
       <tbody id="tbody"></tbody>
@@ -285,13 +322,43 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   </div>
 </section>
 
+<!-- ===== REGRAS ===== -->
+<section id="regras">
+  <div class="wrap">
+    <div class="eyebrow">Leia antes de jogar</div>
+    <h2><em>Regras</em> do Diário</h2>
+    <p class="lead">Ao entrar em uma sala, você concorda com as regras abaixo.</p>
+    <div class="rules">
+      <div class="card rule rv">
+        <div class="ic">🚫</div>
+        <h4>Brawlers proibidos</h4>
+        <p>Não pegue brawlers banidos. Se pegar um brawler proibido, suas kills não contam e a vitória também não. Se você for eliminado por alguém usando brawler banido, recebe reembolso. Se for eliminado por outro jogador, a partida segue normalmente.</p>
+      </div>
+      <div class="card rule rv">
+        <div class="ic">👑</div>
+        <h4>Eliminação do ADM</h4>
+        <p>Eliminar o ADM não conta como kill, exceto se houver aviso prévio no grupo liberando isso.</p>
+      </div>
+      <div class="card rule rv">
+        <div class="ic">⚔️</div>
+        <h4>Duelo entre 1º e 2º lugar</h4>
+        <p>Se o 1º e o 2º lugar se eliminarem no final, apenas o 1º lugar recebe o valor da kill.</p>
+      </div>
+      <div class="card rule rv">
+        <div class="ic">📢</div>
+        <h4>Conduta e avisos</h4>
+        <p>É proibido divulgar outros diários no privado dos jogadores. Confie apenas nas informações divulgadas oficialmente pelos ADMs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="final">
   <div class="wrap">
     <h2 class="rv">Bora <em>jogar</em>?</h2>
-    <p class="lead rv" style="margin:0 auto;">Entre no grupo para saber quando as salas abrem e acesse a plataforma para garantir a sua vaga.</p>
+    <p class="lead rv" style="margin:0 auto;">Crie sua conta na plataforma, escolha uma sala e garanta a sua vaga.</p>
     <div class="cta rv">
-      <a class="btn btn-red" href="#" data-grupo>Entrar no grupo</a>
-      <a class="btn btn-primary" href="app.html">Acessar a plataforma</a>
+      <a class="btn btn-primary" href="app.html" data-app>Entrar na plataforma</a>
     </div>
   </div>
 </div>
@@ -303,12 +370,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
   </div>
 </footer>
 
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   /* ===== CONFIGURE AQUI ===== */
-  var GRUPO_LINK = '';                 // cole o link do grupo, ex: 'https://chat.whatsapp.com/XXXXXXXX'
+  var APP_URL = 'app.html';            // página da plataforma (login, salas, PIX, resultados). Deve estar na MESMA pasta deste arquivo.
   var DB = 'https://gt-diario-default-rtdb.firebaseio.com';
-  var LOGO_LOCAL = 'logo.png';         // opcional: coloque um logo.png na mesma pasta
+  var LOGO_LOCAL = 'logo.png';         // logo na mesma pasta deste arquivo
 
   function $(id){return document.getElementById(id);}
   function brl(v){return 'R$ '+Number(v).toFixed(2).replace('.',',');}
@@ -320,40 +389,74 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     });
   }
 
-  /* botões do grupo */
-  [].forEach.call(document.querySelectorAll('[data-grupo]'),function(a){
-    if(GRUPO_LINK){a.href=GRUPO_LINK;a.target='_blank';a.rel='noopener';}
-    else a.addEventListener('click',function(e){e.preventDefault();alert('O link do grupo ainda não foi configurado no site.');});
+  /* ===== aviso na tela ===== */
+  var avisoT;
+  function aviso(msg){
+    var el=$('aviso');el.textContent=msg;el.className='aviso on';
+    clearTimeout(avisoT);avisoT=setTimeout(function(){el.className='aviso';},5000);
+  }
+
+  /* ===== links da plataforma =====
+     Todos os botões com data-app usam APP_URL. Se a página não existir (404),
+     o visitante vê um aviso em vez da tela de erro do GitHub Pages. */
+  [].forEach.call(document.querySelectorAll('[data-app]'),function(a){a.setAttribute('href',APP_URL);});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('[data-app]'):null;
+    if(!a)return;
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+    e.preventDefault();
+    fetch(APP_URL,{method:'HEAD',cache:'no-store'}).then(function(r){
+      if(r.status===404)aviso('A plataforma está indisponível no momento. Tente novamente em instantes.');
+      else window.location.href=APP_URL;
+    }).catch(function(){window.location.href=APP_URL;});
   });
 
-  /* logo: Firebase (logo enviada no painel) -> logo.png -> "GT" */
+  /* ===== menu mobile ===== */
+  var burger=$('burger'),links=$('navLinks');
+  function menu(abrir){
+    links.className='nav-links'+(abrir?' open':'');
+    burger.setAttribute('aria-expanded',abrir?'true':'false');
+    burger.textContent=abrir?'✕':'☰';
+    burger.setAttribute('aria-label',abrir?'Fechar menu':'Abrir menu');
+  }
+  burger.addEventListener('click',function(){menu(links.className.indexOf('open')<0);});
+  [].forEach.call(links.querySelectorAll('a'),function(a){a.addEventListener('click',function(){menu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)menu(false);});
+
+  /* ===== logo: logo.png -> logo enviada no painel (Firebase) -> "GT" ===== */
   function setLogo(src,onFail){
     var img=new Image();
-    img.onload=function(){$('emblemIn').innerHTML='';$('emblemIn').appendChild(img);};
+    img.onload=function(){
+      $('emblemIn').innerHTML='';
+      var big=new Image();big.src=src;big.alt='GT Diário Brawl';
+      $('emblemIn').appendChild(big);
+      $('miniLogo').innerHTML='';
+      var sm=new Image();sm.src=src;sm.alt='GT';
+      $('miniLogo').appendChild(sm);
+    };
     img.onerror=onFail||function(){};
-    img.alt='GT Diário Brawl';
     img.src=src;
   }
-  get('Contas/_config/logoUrl').then(function(u){
-    if(u)setLogo(u,function(){setLogo(LOGO_LOCAL);});
-    else setLogo(LOGO_LOCAL);
-  }).catch(function(){setLogo(LOGO_LOCAL);});
+  setLogo(LOGO_LOCAL,function(){
+    get('Contas/_config/logoUrl').then(function(u){if(u)setLogo(u);}).catch(function(){});
+  });
 
-  /* salas abertas */
+  /* ===== salas abertas ===== */
   get('Salas').then(function(salas){
     salas=salas||{};
-    var abertas=Object.keys(salas).filter(function(k){return salas[k].status==='aberta';});
+    var abertas=Object.keys(salas).filter(function(k){return salas[k]&&salas[k].status==='aberta';});
     $('stSalas').textContent=abertas.length;
     if(!abertas.length){
-      $('rooms').innerHTML='<div class="card empty">Nenhuma sala aberta agora. Fique de olho no grupo — novas salas abrem todo dia.</div>';
+      $('rooms').innerHTML='<div class="card empty">Nenhuma sala aberta agora. Novas salas abrem todo dia.</div>';
       return;
     }
     $('rooms').innerHTML=abertas.map(function(k){
       var s=salas[k];
-      return '<a class="card room rv in" href="app.html" id="room_'+k+'">'+
+      return '<a class="card room rv in" href="'+APP_URL+'" data-app id="room_'+esc(k)+'">'+
         '<span class="badge">Aberta</span>'+
         '<h4>'+esc(s.nome||'Sala')+'</h4>'+
-        '<div class="row"><span>👥 <span class="cnt">…</span>'+(s.vagas?(' / '+s.vagas):'')+'</span><span class="price">'+brl(s.valor||0)+'</span></div>'+
+        '<div class="row"><span>👥 <span class="cnt">…</span>'+(s.vagas?(' / '+esc(s.vagas)):'')+'</span><span class="price">'+brl(s.valor||0)+'</span></div>'+
       '</a>';
     }).join('');
     abertas.forEach(function(k){
@@ -370,7 +473,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     $('rooms').innerHTML='<div class="card empty">Não foi possível carregar as salas agora. Acesse a plataforma para ver.</div>';
   });
 
-  /* ranking (top 5, nomes protegidos) */
+  /* ===== ranking (top 5, nomes protegidos) ===== */
   function mask(tel){var t=String(tel).replace(/\D/g,'');return 'Jogador ****'+t.slice(-4);}
   get('participações').then(function(vit){
     vit=vit||{};
@@ -396,13 +499,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     $('rank').innerHTML='<div class="card empty">Não foi possível carregar o ranking agora.</div>';
   });
 
-  /* tabela de prêmios */
+  /* ===== tabela de premiação (25% de lucro p/ organização, vitória fixa) ===== */
   var PREMIOS={
-    normal:[[5,10,2.5],[6,10,2.8],[7,10,3],[8,11,3],[9,12,3],[10,12.5,3]],
-    mini:[[5,5,1.25],[6,5,1.4],[7,5,1.5],[8,5.5,1.5],[9,6,1.5],[10,6.25,1.5]]
+    normal:{info:'Entrada R$ 5,00 · Vitória fixa em R$ 10,00',
+      rows:[[5,10,2.15],[6,10,2.50],[7,10,2.70],[8,10,2.85],[9,10,2.95],[10,10,3.00]]},
+    mini:{info:'Entrada R$ 2,50 · Vitória fixa em R$ 5,00',
+      rows:[[5,5,1.05],[6,5,1.25],[7,5,1.35],[8,5,1.40],[9,5,1.45],[10,5,1.50]]}
   };
   function tabela(t){
-    $('tbody').innerHTML=PREMIOS[t].map(function(r){
+    $('modInfo').textContent=PREMIOS[t].info;
+    $('tbody').innerHTML=PREMIOS[t].rows.map(function(r){
       return '<tr><td>'+(r[0]===10?'10 ou mais':r[0])+'</td><td>'+brl(r[1])+'</td><td>'+brl(r[2])+'</td></tr>';
     }).join('');
   }
@@ -414,7 +520,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line2);padding:26p
     });
   });
 
-  /* animação de entrada */
+  /* ===== animação de entrada ===== */
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
