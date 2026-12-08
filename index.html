@@ -361,10 +361,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
 
 <div class="app" id="p_contas" hidden>
   <div class="ph"><div class="eyebrow">Administração</div><h2>Contas <em>Registradas</em></h2><p>Somente contas que realmente fizeram login no site, lidas do Firebase. Total: <b id="ctTotal">0</b></p></div>
-  <div class="card box"><h3>👤 Contas</h3><div id="ctList"></div></div>
+  <div class="card box"><h3>👤 Contas</h3><div class="fld"><input id="ctBusca" type="search" autocomplete="off" placeholder="🔎 Buscar pelo nick do Brawl…"></div><div id="ctList"></div></div>
   <div class="card box"><h3>⚔️ Gerenciar vitórias (ranking)</h3><p class="hint">Adicione um jogador já cadastrado ao ranking ou ajuste as vitórias.</p>
     <div class="inl" style="margin-bottom:12px;"><div class="fld" style="margin:0;"><select id="vtSel"></select></div><button class="btn btn-sm btn-primary" data-a="vtNew" type="button">+ Add</button></div>
-    <div id="vtList"></div></div>
+    <div class="fld"><input id="vtBusca" type="search" autocomplete="off" placeholder="🔎 Buscar pelo nick do Brawl…"></div><div id="vtList"></div></div>
 </div>
 </main>
 
@@ -655,15 +655,19 @@ function rDesemp(){
 }
 
 /* ===== CONTAS REGISTRADAS (ADM) ===== */
+function nq(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+function hit(t,q){if(!q)return true;var c=C[t]||{};return nq((c.nick||'')+' '+(c.nome||'')+' '+t).indexOf(q)>-1;}
 function rContas2(){
-  var ks=Object.keys(C).sort(function(a,b){return(C[a].cadastradoEm||0)-(C[b].cadastradoEm||0);});$('ctTotal').textContent=ks.length;
-  $('ctList').innerHTML=ks.length?ks.map(function(t,i){var c=C[t],a=c.cargo==='adm-salas',me=t===myTel();
-    return '<div class="row2"><div class="l"><b style="color:var(--yellow)">'+(i+1)+'</b><div><div class="n">'+esc(c.nome||'—')+(a?' <span class="badge warn" style="margin:0 0 0 4px">⚙️ ADM Salas</span>':'')+'</div><div class="meta">📱 '+esc(c.telefone||t)+(c.nick?' · 🎮 '+esc(c.nick):'')+(c.cadastradoEm?' · '+new Date(c.cadastradoEm).toLocaleDateString('pt-BR'):'')+'</div></div></div><div class="r"><button class="ib" data-a="togAdm" data-t="'+esc(t)+'" data-on="'+(a?0:1)+'" type="button"'+(me&&a?' disabled title="Você não pode se remover"':'')+'>'+(a?'Remover ADM':'Tornar ADM')+'</button><button class="ib del" data-a="delConta" data-t="'+esc(t)+'" type="button"'+(me?' disabled':'')+'>🗑️</button></div></div>';}).join(''):'<div class="hint">Nenhuma conta registrada ainda.</div>';
+  var ks=Object.keys(C).sort(function(a,b){return(C[a].cadastradoEm||0)-(C[b].cadastradoEm||0);});$('ctTotal').textContent=ks.length;var q=nq($('ctBusca').value),kf=ks.filter(function(t){return hit(t,q);});
+  $('ctList').innerHTML=kf.length?kf.map(function(t,i){var c=C[t],a=c.cargo==='adm-salas',me=t===myTel();
+    return '<div class="row2"><div class="l"><b style="color:var(--yellow)">'+(i+1)+'</b><div><div class="n">'+esc(c.nome||'—')+(a?' <span class="badge warn" style="margin:0 0 0 4px">⚙️ ADM Salas</span>':'')+'</div><div class="meta">📱 '+esc(c.telefone||t)+(c.nick?' · 🎮 '+esc(c.nick):'')+(c.cadastradoEm?' · '+new Date(c.cadastradoEm).toLocaleDateString('pt-BR'):'')+'</div></div></div><div class="r"><button class="ib" data-a="togAdm" data-t="'+esc(t)+'" data-on="'+(a?0:1)+'" type="button"'+(me&&a?' disabled title="Você não pode se remover"':'')+'>'+(a?'Remover ADM':'Tornar ADM')+'</button><button class="ib del" data-a="delConta" data-t="'+esc(t)+'" type="button"'+(me?' disabled':'')+'>🗑️</button></div></div>';}).join(''):'<div class="hint">'+(q?'Nenhuma conta encontrada para essa busca.':'Nenhuma conta registrada ainda.')+'</div>';
   var sel=$('vtSel');if(document.activeElement!==sel){sel.innerHTML='<option value="">Selecione um jogador…</option>'+ks.map(function(t){return '<option value="'+esc(t)+'">'+esc(C[t].nome||t)+' — '+esc(t)+(V[t]?' (já no ranking)':'')+'</option>';}).join('');}
   var vs=Object.keys(V).map(function(t){return{t:t,v:nv(V[t]).v};}).sort(function(a,b){return b.v-a.v;});
-  $('vtList').innerHTML=vs.length?vs.map(function(x){return '<div class="row2"><div class="l"><div><div class="n">'+esc(adminName(x.t))+'</div><div class="meta">📱 '+esc(x.t)+' · aparece como <b>'+esc(nickOf(x.t))+'</b></div></div></div><div class="r"><button class="ib" data-a="vtAdd" data-t="'+esc(x.t)+'" data-d="-1" type="button">−</button><b style="min-width:26px;text-align:center;align-self:center">'+x.v+'</b><button class="ib" data-a="vtAdd" data-t="'+esc(x.t)+'" data-d="1" type="button">+</button><button class="ib del" data-a="vtDel" data-t="'+esc(x.t)+'" type="button">🗑️</button></div></div>';}).join(''):'<div class="hint">Ranking vazio.</div>';
+  var q2=nq($('vtBusca').value);vs=vs.filter(function(x){return hit(x.t,q2);});
+  $('vtList').innerHTML=vs.length?vs.map(function(x){return '<div class="row2"><div class="l"><div><div class="n">'+esc(adminName(x.t))+'</div><div class="meta">📱 '+esc(x.t)+' · aparece como <b>'+esc(nickOf(x.t))+'</b></div></div></div><div class="r"><button class="ib" data-a="vtAdd" data-t="'+esc(x.t)+'" data-d="-1" type="button">−</button><b style="min-width:26px;text-align:center;align-self:center">'+x.v+'</b><button class="ib" data-a="vtAdd" data-t="'+esc(x.t)+'" data-d="1" type="button">+</button><button class="ib del" data-a="vtDel" data-t="'+esc(x.t)+'" type="button">🗑️</button></div></div>';}).join(''):'<div class="hint">'+(q2?'Ninguém no ranking com esse nick.':'Ranking vazio.')+'</div>';
 }
 
+$('ctBusca').addEventListener('input',rContas2);$('vtBusca').addEventListener('input',rContas2);
 /* ===== ações ===== */
 function sUp(k,o,m){rSalas.child(k).update(o).then(function(){if(m)toast(m);}).catch(fail);}
 function val(id){var e=$(id);return e?e.value.trim():'';}
